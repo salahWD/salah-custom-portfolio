@@ -51,10 +51,10 @@
                   <!-- <p><?= __("email") ?> : <a href="mailto:contact@salahbakhash.com" style="text-transform: none;">contact@salahbakhash.com</a></p> -->
                 </div>
                 <div class="item padd">
-                  <p><?= __("phone") ?> : <a href="tel:+905527188570">+905527188570</a></p>
+                  <p><?= __("phone") ?> : <a href="tel:+96181344798">+96181344798</a></p>
                 </div>
                 <div class="item padd">
-                  <p><?= __("country") ?> : <span><?= __("Turkey") ?></span></p>
+                  <p><?= __("country") ?> : <span><?= __("Lebanon") ?></span></p>
                 </div>
                 <div class="item padd">
                   <p><?= __("freelance") ?> : <span><?= __("Available") ?></span></p>
@@ -231,12 +231,12 @@
         <div class="info-item padd">
           <div class="icon"><i class="fa fa-phone"></i></div>
           <h4 class="title"><?= __("Call Me") ?></h4>
-          <a href="tel:+905527188570" class="value link">+90 552 718 85 70</a>
+          <a href="tel:+96181344798" class="value link">+961 81 344 798</a>
         </div>
         <div class="info-item padd">
           <div class="icon"><i class="fab fa-whatsapp"></i></div>
           <h4 class="title"><?= __("Whatsapp") ?></h4>
-          <a href="https://api.whatsapp.com/send?phone=905527188570" class="value link"><?= __("message me") ?></a>
+          <a href="https://api.whatsapp.com/send?phone=96181344798" class="value link"><?= __("message me") ?></a>
         </div>
         <div class="info-item padd">
           <div class="icon"><i class="fa fa-envelope"></i></div>
@@ -246,7 +246,7 @@
         <div class="info-item padd">
           <div class="icon"><i class="fa fa-globe-europe"></i></div>
           <h4 class="title"><?= __("Website") ?></h4>
-          <a href="/" class="value link">salahbakhash.com</a>
+          <a href="https://salahbakhash.com" class="value link">salahbakhash.com</a>
         </div>
       </div>
       <h3 class="title padd"><?= __("send me a message") ?></h3>
