@@ -9,7 +9,7 @@
           <p class="text">
             <?= __("I am a web developer with over 4 years of extensive experience. I have created a lot of personal websites, web stores, landing pages, and much more."); ?>
           </p>
-          <a class="btn hire-me targeted-link" data-page="contact" href="#contact"><?= __("Call Me"); ?></a>
+          <a class="btn hire-me targeted-link" data-page="contact" href="/<?= $_lang ?>/contact"><?= __("Call Me"); ?></a>
         </div>
         <div class="personal-img padd">
           <div class="img-holder">
@@ -48,7 +48,7 @@
                 </div>
                 <div class="item padd">
                   <p><?= __("email") ?> : <a href="mailto:salahbakhash@gmail.com" style="text-transform: none;">salahbakhash@gmail.com</a></p>
-                  <!-- <p><?= __("email") ?> : <a href="mailto:contact@salahbakhash.com" style="text-transform: none;">contact@salahbakhash.com</a></p> -->
+                  <!-- <p><?= __("email") ?> : <a href="mailto:contact@timely-maroon-ostrich-23.hostingersite.com" style="text-transform: none;">contact@timely-maroon-ostrich-23.hostingersite.com</a></p> -->
                 </div>
                 <div class="item padd">
                   <p><?= __("phone") ?> : <a href="tel:+905527188570">+905527188570</a></p>
@@ -63,7 +63,7 @@
               <div class="row">
                 <div class="btns padd">
                   <a href="/media/salah-cv.pdf" download="salah-cv.pdf" class="btn"><?= __("download cv") ?></a>
-                  <a href="#contact" data-page="contact" class="targeted-link btn"><?= __("hire me") ?></a>
+                  <a href="/<?= $_lang ?>/contact" data-page="contact" class="targeted-link btn"><?= __("hire me") ?></a>
                 </div>
               </div>
             </div>
@@ -196,48 +196,24 @@
         </div>
       </div>
       <div class="row">
-        <div class="item padd">
-          <div class="inner shadow">
-            <div class="img">
-              <img src="/images/portfolio-1.jpg" alt="">
-            </div>
+        <?php foreach ($projects as $slug => $entry) : ?>
+          <div class="item padd">
+            <a class="project-frame project-card shadow" href="/<?= $_lang ?>/portfolio/<?= e($slug) ?>">
+              <span class="img">
+                <img src="<?= e($entry['images'][0]) ?>" alt="" width="500" height="360" loading="lazy">
+              </span>
+              <span class="project-card-caption">
+                <span>
+                  <strong><?= e($entry[$_lang]['title']) ?></strong>
+                  <?php if (isset($entry['case_study'])) : ?>
+                    <small><?= __('Case study') ?></small>
+                  <?php endif; ?>
+                </span>
+                <i class="fas fa-arrow-right project-direction" aria-hidden="true"></i>
+              </span>
+            </a>
           </div>
-        </div>
-        <div class="item padd">
-          <div class="inner shadow">
-            <div class="img">
-              <img src="/images/portfolio-2.jpg" alt="">
-            </div>
-          </div>
-        </div>
-        <div class="item padd">
-          <div class="inner shadow">
-            <div class="img">
-              <img src="/images/portfolio-3.jpg" alt="">
-            </div>
-          </div>
-        </div>
-        <div class="item padd">
-          <div class="inner shadow">
-            <div class="img">
-              <img src="/images/portfolio-4.jpg" alt="">
-            </div>
-          </div>
-        </div>
-        <div class="item padd">
-          <div class="inner shadow">
-            <div class="img">
-              <img src="/images/portfolio-5.jpg" alt="">
-            </div>
-          </div>
-        </div>
-        <div class="item padd">
-          <div class="inner shadow">
-            <div class="img">
-              <img src="/images/portfolio-6.jpg" alt="">
-            </div>
-          </div>
-        </div>
+        <?php endforeach; ?>
       </div>
     </div>
   </section>
@@ -270,7 +246,7 @@
         <div class="info-item padd">
           <div class="icon"><i class="fa fa-globe-europe"></i></div>
           <h4 class="title"><?= __("Website") ?></h4>
-          <a href="/" class="value link">salahbakhash.com</a>
+          <a href="/" class="value link">timely-maroon-ostrich-23.hostingersite.com</a>
         </div>
       </div>
       <h3 class="title padd"><?= __("send me a message") ?></h3>
@@ -307,11 +283,5 @@
       </div>
     </div>
   </section>
-
-  <div class="style-swich" id="color-switch">
-    <button type="button" class="day-night s-icon" onclick="toggleMood('mood-toggler')" aria-label="Toggle light / dark mode">
-      <i class="fas fa-sun" id="mood-toggler" aria-hidden="true"></i>
-    </button>
-  </div>
 
 </main>

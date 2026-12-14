@@ -1,124 +1,87 @@
-if (
-  window.matchMedia &&
-  window.matchMedia("(prefers-color-scheme: light)").matches
-) {
-  if (document.body.classList.contains("dark")) {
-    toggleMood("mood-toggler");
+const header = document.getElementById("header");
+const navToggle = document.getElementById("navToggler");
+const navigation = document.getElementById("navigation");
+const drawer = matchMedia("(max-width: 991px)");
+const pages = new Map([...document.querySelectorAll(".page")].map((page) => [page.id, page]));
+const menuLinks = navigation.querySelectorAll("[data-page]");
+const modeToggle = document.getElementById("mode-toggle");
+const preferredLight = matchMedia("(prefers-color-scheme: light)");
+
+function setDrawer(open) {
+  if (drawer.matches && !open && navigation.contains(document.activeElement)) {
+    navToggle.focus();
   }
-} else {
-  if (document.body.classList.contains("light")) {
-    toggleMood("mood-toggler");
+  header.classList.toggle("active", open);
+  navToggle.setAttribute("aria-expanded", String(open));
+  navigation.inert = drawer.matches && !open;
+}
+
+setDrawer(false);
+drawer.addEventListener("change", () => setDrawer(false));
+navToggle.addEventListener("click", () => setDrawer(!header.classList.contains("active")));
+document.addEventListener("click", (event) => {
+  if (header.classList.contains("active") && !header.contains(event.target)) {
+    setDrawer(false);
   }
-}
-
-function setThemeColor(id) {
-  let root = document.querySelector(`html`);
-  root.classList.remove("theme-1", "theme-2", "theme-3", "theme-4", "theme-5");
-  root.classList.add(`theme-${id}`);
-  localStorage.setItem("theme", `theme-${id}`);
-}
-
-function toggleActive(id) {
-  document.getElementById(id).classList.toggle("active");
-}
-
-function toggleMood(id) {
-  const icon = document.getElementById(id);
-  if (document.body.classList.contains("dark")) {
-    document.body.className = "light";
-    icon.className = "fa fa-moon";
-    localStorage.setItem("mood", 1);
-    setThemeColor(4);
-  } else {
-    document.body.className = "dark";
-    icon.className = "fa fa-sun";
-    localStorage.setItem("mood", 2);
-    setThemeColor(1);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && header.classList.contains("active")) {
+    setDrawer(false);
+    navToggle.focus();
   }
+});
+
+function setMood(light, savedTheme) {
+  document.body.classList.toggle("light", light);
+  document.body.classList.toggle("dark", !light);
+  document.documentElement.classList.remove("theme-1", "theme-2", "theme-3", "theme-4", "theme-5");
+  const theme = /^theme-[1-5]$/.test(savedTheme) ? savedTheme : (light ? "theme-4" : "theme-1");
+  document.documentElement.classList.add(theme);
+  modeToggle.firstElementChild.className = light ? "fas fa-moon" : "fas fa-sun";
+  modeToggle.setAttribute("aria-pressed", String(light));
 }
 
-window.onload = function () {
-  const pages = document.querySelectorAll(".page");
-  const header = document.getElementById("header");
-  const headerBtn = document.getElementById("navToggler");
-  const pagesCont = document.getElementById("pagesContainer");
+const savedMood = localStorage.getItem("mood");
+setMood(savedMood === null ? preferredLight.matches : savedMood === "1", localStorage.getItem("theme"));
+modeToggle.addEventListener("click", () => {
+  const light = document.body.classList.contains("dark");
+  const theme = light ? "theme-4" : "theme-1";
+  setMood(light, theme);
+  localStorage.setItem("mood", light ? "1" : "2");
+  localStorage.setItem("theme", theme);
+});
 
-  document.addEventListener("click", function (e) {
-    if (
-      e.target != headerBtn &&
-      !Array.of(...headerBtn.children).includes(e.target)
-    ) {
-      header.classList.remove("active");
-      pagesCont.classList.add("wide");
-    }
+function setActivePage(pageId) {
+  pages.forEach((page, id) => page.classList.toggle("active", id === pageId));
+  menuLinks.forEach((link) => {
+    const active = link.dataset.page === pageId;
+    link.classList.toggle("active", active);
+    if (active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
   });
+  setDrawer(false);
+}
 
-  headerBtn.addEventListener("click", function () {
-    header.classList.toggle("active");
-    pagesCont.classList.toggle("wide");
-  });
+if (pages.has("home")) {
+  const initialPage = document.querySelector(".page.active").id;
+  const updateFromLocation = () => {
+    const hash = location.hash.slice(1);
+    const page = location.pathname.split("/").filter(Boolean)[1] ?? initialPage;
+    setActivePage(pages.has(hash) ? hash : (pages.has(page) ? page : initialPage));
+  };
 
-  pages.forEach((page) => {
-    page.addEventListener("scroll", () => {
-      const colorSwitcher = document.getElementById("color-switch");
-      if (colorSwitcher.classList.contains("active")) {
-        colorSwitcher.classList.remove("active");
-      }
-
-      if (
-        header.classList.contains("active") ||
-        pagesCont.classList.contains("active")
-      ) {
-        header.classList.remove("active");
-        pagesCont.classList.add("wide");
-      }
+  document.querySelectorAll(".targeted-link[data-page]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const destination = link.dataset.page;
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+          event.shiftKey || event.altKey || !pages.has(destination)) return;
+      event.preventDefault();
+      if (location.href !== link.href) history.pushState(null, "", link.href);
+      setActivePage(destination);
     });
   });
 
-  if (localStorage.getItem("theme") != null) {
-    let root = document.querySelector(`html`);
-    root.classList.remove("theme-1", "theme-4");
-    root.classList.add(localStorage.getItem("theme"));
-  }
-
-  if (localStorage.getItem("mood") != null) {
-    if (localStorage.getItem("mood") == 1) {
-      document.body.className = "light"; // dark
-      document.getElementById("mood-toggler").className = "fa fa-moon"; // fa fa-moon
-    }
-  }
-
-  const menuLinks = document.querySelectorAll(".header .links a");
-
-  menuLinks.forEach((e) => {
-    e.addEventListener("click", function () {
-      setActiveMenu(this.dataset.page);
-    });
-  });
-
-  const anchers = document.querySelectorAll(".targeted-link");
-  anchers.forEach((link) => {
-    link.addEventListener("click", function (e) {
-      e.preventDefault();
-      setActiveMenu(this.dataset.page);
-    });
-  });
-
-  const url = new URL(window.location.href);
-  const hash = url.hash.substring(1) ?? "";
-
-  function setActiveMenu(activePage) {
-    menuLinks.forEach((e) => e.classList.remove("active"));
-    document.querySelector(`.${activePage}-link`).classList.add("active");
-    pages.forEach((page) => page.classList.remove("active"));
-    document.getElementById(activePage).classList.add("active");
-  }
-
-  if (hash) {
-    menuLinks.forEach((link) => {
-      if (hash == link.dataset.page) {
-        setActiveMenu(link.dataset.page);
-      }
-    });
-  }
-};
+  if (location.hash) updateFromLocation();
+  window.addEventListener("popstate", updateFromLocation);
+  window.addEventListener("hashchange", updateFromLocation);
+}
