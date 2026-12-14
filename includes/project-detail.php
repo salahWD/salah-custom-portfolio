@@ -57,7 +57,7 @@ $backLabel = $project && $isPreview ? 'Back to project' : 'Back to portfolio';
               <div class="page-title"><h1 id="project-title"><?= e($title) ?></h1></div>
 
               <h2 class="project-label"><?= __('Project description') ?></h2>
-              <p class="project-description"><?= e($detail['description']) ?></p>
+              <p class="project-description"><?= nl2br(e($detail['description'])) ?></p>
 
               <div class="btns project-actions">
                 <a class="btn" href="<?= e($liveUrl ?? $projectPath . '/preview') ?>"<?= $liveUrl ? ' target="_blank" rel="noopener noreferrer"' : '' ?>>
@@ -65,11 +65,13 @@ $backLabel = $project && $isPreview ? 'Back to project' : 'Back to portfolio';
                   <?= __('Live preview') ?>
                   <?php if (!$liveUrl) : ?><span class="project-action-note"><?= __('Demo') ?></span><?php endif; ?>
                 </a>
+                <?php if (!array_key_exists('github_url', $project) || $githubUrl) : ?>
                 <a class="btn project-secondary" href="<?= e($githubUrl ?? 'https://github.com/octocat/Hello-World') ?>" target="_blank" rel="noopener noreferrer">
                   <i class="fab fa-github" aria-hidden="true"></i>
                   <?= __('GitHub repository') ?>
                   <?php if (!$githubUrl) : ?><span class="project-action-note"><?= __('Example') ?></span><?php endif; ?>
                 </a>
+                <?php endif; ?>
               </div>
               <?php if (!$liveUrl) : ?>
                 <p class="project-preview-note"><?= __('The demo preview uses project screenshots.') ?></p>
@@ -137,6 +139,7 @@ $backLabel = $project && $isPreview ? 'Back to project' : 'Back to portfolio';
             </section>
           <?php endif; ?>
 
+          <?php if (!empty($detail['review'])) : ?>
           <section class="project-band project-review" aria-labelledby="client-review">
             <h2 id="client-review"><?= __('Client review') ?></h2>
             <figure>
@@ -146,6 +149,7 @@ $backLabel = $project && $isPreview ? 'Back to project' : 'Back to portfolio';
               <?php endif; ?>
             </figure>
           </section>
+          <?php endif; ?>
         <?php endif; ?>
       <?php endif; ?>
     </div>

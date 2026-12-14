@@ -12,10 +12,11 @@ $TRANSLATE = [
   /* ==== Home Page ==== */
   "Hello, my name is" => "أهلا أنا",
   "Salah Bakhash" => "صلاح بخاش",
-  "i am a" => "وأنا",
+  "And I'm a" => "وأنا",
+  "Full-Stack Developer" => "مطوّر Full-Stack",
   "Web Developer"  => "مطور مواقع",
-  "I am a web developer with over 4 years of extensive experience. I have created a lot of personal websites, web stores, landing pages, and much more."
-  => "أنا مطور ويب بخبرة واسعة تزيد عن الاربع سنوات, طورت الكثير من المواقع الشخصية, المتاجر الالكترونية, صفحات الهبوط, وغيره الكثير.",
+  "I build websites that bring in customers, and apps and systems that save time. 21+ projects, including an app with 10,000+ downloads."
+  => "أبني مواقع تجلب العملاء، وتطبيقات وأنظمة توفّر الوقت. أكثر من 21 مشروعًا، منها تطبيق تجاوز 10,000 تحميل.",
   "Call Me" => "تواصل معي",
 
   /* ==== About Page ==== */
@@ -25,13 +26,14 @@ $TRANSLATE = [
   "I used to freelance as a video editor and graphic designer, Then I learned web development and started creating content as a web developer"
   => "بدأت العمل الحر كممنتج ومصمم جرافيك, بعدها تعلمت البرمجة وبدأت العمل وصناعة المحتوى كمطور مواقع",
   "projects count" => "عدد المشاريع",
+  "21+" => "+21",
   "job title" => "المسمى الوظيفي",
   "email" => "الإيميل",
   "phone" => "الجوال",
   "download cv" => "تحميل السيرة الذاتية",
   "country" => "البلد",
   "freelance" => "العمل الحر",
-  "hire me" => "إعمل معي",
+  "hire me" => "اعمل معي",
   "Available" => "متوفر",
   "Turkey" => "تركيا",
   "experience" => "خبراتي",
@@ -39,8 +41,8 @@ $TRANSLATE = [
   "Working Stacks" => "المجموعات التقنية (ستاك)",
   "Technical Skills" => "المهارات التقنية",
   "Freelancing" => "العمل بشكل حر",
-  "Completed over 21 web development projects, including more than 13 paid freelance projects with a very good clients testimonials, some of it can be seen at <a href='https://mostaql.com/u/salah_bakhash/reviews'>Mostaql platform</a>."
-  => "أكملت أكثر من 21 مشروعًا في تطوير الويب، بما في ذلك أكثر من 13 مشروعًا مدفوع الأجر مع تقييمات عملاء ممتازة, يمكن مراجعة بعضها في <a href='https://mostaql.com/u/salah_bakhash/reviews'>منصة مستقل</a>.",
+  "Completed 21+ web development projects, including more than 13 paid freelance projects with a very good clients testimonials, some of it can be seen at <a href='https://mostaql.com/u/salah_bakhash/reviews'>Mostaql platform</a>."
+  => "أكملت +21 مشروعًا في تطوير الويب، بما في ذلك أكثر من 13 مشروعًا مدفوع الأجر مع تقييمات عملاء ممتازة, يمكن مراجعة بعضها في <a href='https://mostaql.com/u/salah_bakhash/reviews'>منصة مستقل</a>.",
   "Software Developer At DXN Taksim"
   => "مطور برمجيات في DXN Taksim",
   "Developed various tools to automate manual processes, including a points calculation tool for billing, improving efficiency and accuracy."
@@ -98,7 +100,7 @@ $TRANSLATE = [
   "Contact Me" => "تواصل معي",
   "do you have any questions ?" => "ألديك اي اسألة ؟",
   "i am here for you" => "أنا هنا لمساعدتك",
-  "Call Me" => "أتصل بي",
+  "Call Me" => "اتصل بي",
   "Whatsapp" => "واتساب",
   "message me" => "راسلني",
   "Email" => "البريد الالكتروني",

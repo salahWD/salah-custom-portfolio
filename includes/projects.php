@@ -1,6 +1,15 @@
 <?php
 
 return [
+    'dxn-turkiye-app' => [
+        'images' => ['/images/portfolio-7.jpg'],
+        'review_is_sample' => false,
+        'stack' => ['React Native', 'Expo'],
+        'live_url' => 'https://play.google.com/store/apps/details?id=test.salatemps.hasbhdxnballyrhaltrkyh',
+        'github_url' => null, // no public repository: hides the GitHub button
+        'en' => ['title' => 'DXN Türkiye ordering & pricing app (10,000+ downloads)', 'description' => "Problem: the DXN branch in Türkiye shared its product lists as printed Excel sheets priced in USD, while the lira kept moving. Every distributor had to convert prices with the monthly exchange rate and add up product points (which decide their commission) by hand.\nSolution: a mobile app that lists every product clearly, calculates the total in lira at the current month's rate and the total points, then sends the order to the branch on WhatsApp as a structured message with each product code, the total and the points. From the admin side the branch updates the monthly rate, adds offers and pauses out-of-stock products without deleting them.\nResult: 10,000+ downloads on Google Play."],
+        'ar' => ['title' => 'تطبيق طلبات وتسعير لفرع DXN تركيا، أكثر من 10,000 تحميل', 'description' => "المشكلة: كان فرع DXN في تركيا يوزّع قوائم المنتجات كملفات Excel مطبوعة، وأسعارها بالدولار، والليرة تتغير باستمرار. فكان كل موزّع يحسب السعر بالليرة حسب سعر صرف الشهر، ويجمع نقاط المنتجات التي تحدد عمولته، بيده.\nالحل: تطبيق جوال يعرض كل المنتجات بوضوح، ويحسب تلقائيًا السعر الإجمالي بالليرة حسب سعر صرف الشهر الحالي ومجموع النقاط، ثم يرسل الطلب إلى الفرع عبر واتساب برسالة منظمة فيها كود كل منتج والإجمالي والنقاط. ومن لوحة التحكم يحدّث الفرع سعر الصرف كل شهر، ويضيف العروض، ويوقف المنتجات المنتهية مؤقتًا دون حذفها.\nالنتيجة: أكثر من 10,000 تحميل على Google Play."],
+    ],
     'topchess' => [
         'images' => ['/images/portfolio-1.jpg'],
         'review_is_sample' => true,

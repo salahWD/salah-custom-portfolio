@@ -19,17 +19,26 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 $get = $_GET["url"] ?? "";
 $url = explode("/", is_string($get) ? trim($get, "/") : "");
-$langs = ["en", "ar"]; // 1st language is the default
 
-$pages = ["home", "about", "strength", "portfolio", "contact"]; // 1st page is the default
+const WA_NUMBER = "96181344798";
 
-$_lang = isset($url[0]) && in_array($url[0], $langs) ? $url[0] : $langs[0];
-$_page = isset($url[1]) && in_array($url[1], $pages) ? $url[1] : $pages[0];
+$waMessages = [
+  "default"  => "السلام عليكم صلاح، أريد استشارة عن مشروعي",
+  "ig"       => "السلام عليكم صلاح، رأيت حسابك على إنستغرام وأريد استشارة عن مشروعي",
+  "linkedin" => "Hi Salah, I found you on LinkedIn and would like to discuss a project",
+  "website"  => "السلام عليكم صلاح، رأيت موقعك وأريد استشارة عن مشروعي",
+];
 
-// روابط مختصرة تحوّل إلى واتساب، رابط لكل منصة
-const WA_NUMBER = "96181344798"; // رقمك بالصيغة الدولية بلا + ولا أصفار
+if ($url === ["wa"]) {
+  $src = $_GET["utm_source"] ?? "default";
+  $text = $waMessages[$src] ?? $waMessages["default"];
+  header("Cache-Control: no-store");
+  header("Location: https://wa.me/" . WA_NUMBER . "?text=" . rawurlencode($text), true, 302);
+  exit();
+}
+
+// Older per-platform short links, kept so links already shared keep working
 $shortLinks = [
-  "wa" => "السلام عليكم استاذ صلاح، أريد استشارة عن مشروعي",
   "ig" => "السلام عليكم استاذ صلاح، رأيت حسابك على إنستغرام وأريد استشارة عن مشروعي",
   "in" => "Hi Salah, I found you on LinkedIn and would like to discuss a project",
 ];
@@ -39,6 +48,12 @@ if (count($url) === 1 && isset($shortLinks[$url[0]])) {
   header("Location: https://wa.me/" . WA_NUMBER . "?text=" . rawurlencode($shortLinks[$url[0]]), true, 302);
   exit();
 }
+$langs = ["en", "ar"]; // 1st language is the default
+
+$pages = ["home", "about", "strength", "portfolio", "contact"]; // 1st page is the default
+
+$_lang = isset($url[0]) && in_array($url[0], $langs) ? $url[0] : $langs[0];
+$_page = isset($url[1]) && in_array($url[1], $pages) ? $url[1] : $pages[0];
 
 $projects = require __DIR__ . '/includes/projects.php';
 $slug = $url[2] ?? null;

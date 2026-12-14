@@ -5,11 +5,11 @@
       <div class="row">
         <div class="info padd">
           <h3 class="title hello"><?= __("Hello, my name is"); ?> <span class="special name"><?= __("Salah Bakhash"); ?></span></h3>
-          <h3 class="title profession"><?= __("i am a"); ?> <span class="special job"><?= __("Web Developer"); ?></span></h3>
+          <h3 class="title profession"><?= __("And I'm a"); ?> <span class="special job"><?= __("Full-Stack Developer"); ?></span></h3>
           <p class="text">
-            <?= __("I am a web developer with over 4 years of extensive experience. I have created a lot of personal websites, web stores, landing pages, and much more."); ?>
+            <?= __("I build websites that bring in customers, and apps and systems that save time. 21+ projects, including an app with 10,000+ downloads."); ?>
           </p>
-          <a class="btn hire-me targeted-link" data-page="contact" href="/<?= $_lang ?>/contact"><?= __("Call Me"); ?></a>
+          <a class="btn hire-me" href="/wa?utm_source=website"><?= __("Call Me"); ?></a>
         </div>
         <div class="personal-img padd">
           <div class="img-holder">
@@ -41,7 +41,7 @@
             <div class="info block">
               <div class="row">
                 <div class="item padd">
-                  <p><?= __("projects count") ?> : <span>15</span></p>
+                  <p><?= __("projects count") ?> : <span><?= __("21+") ?></span></p>
                 </div>
                 <div class="item padd">
                   <p><?= __("job title") ?> : <span>Full-Stack Developer</span></p>
@@ -103,7 +103,7 @@
                     <div class="item">React-Native</div>
                     <div class="item">GitHub</div>
                     <div class="item">Python</div>
-                    <div class="item">Vercal</div>
+                    <div class="item">Vercel</div>
                   </div>
                 </div>
               </div>
@@ -155,7 +155,7 @@
                       </h3>
                       <h4 class="title"><?= __("Freelancing") ?></h4>
                       <p class="text">
-                        <?= __("Completed over 21 web development projects, including more than 13 paid freelance projects with a very good clients testimonials, some of it can be seen at <a href='https://mostaql.com/u/salah_bakhash/reviews'>Mostaql platform</a>.") ?>
+                        <?= __("Completed 21+ web development projects, including more than 13 paid freelance projects with a very good clients testimonials, some of it can be seen at <a href='https://mostaql.com/u/salah_bakhash/reviews'>Mostaql platform</a>.") ?>
                       </p>
                     </div>
                   </div>
