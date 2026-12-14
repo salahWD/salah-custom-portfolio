@@ -48,7 +48,7 @@
                 </div>
                 <div class="item padd">
                   <p><?= __("email") ?> : <a href="mailto:salahbakhash@gmail.com" style="text-transform: none;">salahbakhash@gmail.com</a></p>
-                  <!-- <p><?= __("email") ?> : <a href="mailto:contact@timely-maroon-ostrich-23.hostingersite.com" style="text-transform: none;">contact@timely-maroon-ostrich-23.hostingersite.com</a></p> -->
+                  <!-- <p><?= __("email") ?> : <a href="mailto:contact@salahbakhash.com" style="text-transform: none;">contact@salahbakhash.com</a></p> -->
                 </div>
                 <div class="item padd">
                   <p><?= __("phone") ?> : <a href="tel:+905527188570">+905527188570</a></p>
@@ -246,7 +246,7 @@
         <div class="info-item padd">
           <div class="icon"><i class="fa fa-globe-europe"></i></div>
           <h4 class="title"><?= __("Website") ?></h4>
-          <a href="/" class="value link">timely-maroon-ostrich-23.hostingersite.com</a>
+          <a href="/" class="value link">salahbakhash.com</a>
         </div>
       </div>
       <h3 class="title padd"><?= __("send me a message") ?></h3>
